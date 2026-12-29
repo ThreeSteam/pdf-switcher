@@ -57,5 +57,16 @@
     <Style TargetType="DataGridRow"><Setter Property="Background" Value="White"/><Setter Property="MinHeight" Value="52"/><Setter Property="BorderBrush" Value="#EFF2F6"/><Setter Property="BorderThickness" Value="0,0,0,1"/></Style>
     <Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0,1"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="ItemSurface" Padding="10,5" CornerRadius="5" Background="Transparent"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#EAF2FF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
     <DataTemplate x:Key="FileRow"><DockPanel ToolTip="{Binding FullPath}"><TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" Foreground="#6282AB" FontSize="19" Margin="0,3,10,0"/><StackPanel><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontSize="12"/><TextBlock Text="{Binding DirectoryName}" TextTrimming="CharacterEllipsis" FontSize="10" Foreground="#8390A3" Margin="0,2,0,0"/></StackPanel></DockPanel></DataTemplate>
-    <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#E2E7EF"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="10"/></Style>
+    <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="#FAFFFFFF"/><Setter Property="BorderBrush" Value="#E2E7EF"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="14"/><Setter Property="Effect"><Setter.Value><DropShadowEffect BlurRadius="18" Color="#274474" ShadowDepth="3" Direction="270" Opacity="0.09"/></Setter.Value></Setter></Style>
+    <Style x:Key="Mode" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#516889"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="Pill" CornerRadius="7" Background="Transparent" Padding="13,5"><ContentPresenter VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Pill" Property="Background" Value="#F8FAFF"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="Pill" Property="Background" Value="#2563EB"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Pill" Property="BorderBrush" Value="#94B7FF"/><Setter TargetName="Pill" Property="BorderThickness" Value="1"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
   </ResourceDictionary>
