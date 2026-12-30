@@ -5,13 +5,16 @@
  <Window.Resources>
   <BooleanToVisibilityConverter x:Key="VisibleIf"/>
   <DataTemplate x:Key="Document">
-   <Grid Width="40" Height="40">
-    <Rectangle Width="25" Height="32" Margin="0,0,8,5" RadiusX="4" RadiusY="4" Fill="#2563EB"/>
-    <Path Data="M11,8 H27 L36,17 V37 Q36,39 34,39 H13 Q11,39 11,37 Z">
-     <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#9BC9FF"/><GradientStop Offset="1" Color="#E3F0FF"/></LinearGradientBrush></Path.Fill>
+   <Grid Width="40" Height="40" UseLayoutRounding="False" SnapsToDevicePixels="False">
+    <Rectangle Width="25" Height="31" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="1,1,0,0" RadiusX="5" RadiusY="5">
+     <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0.5,1"><GradientStop Color="#239EFF"/><GradientStop Offset="1" Color="#1946CC"/></LinearGradientBrush></Rectangle.Fill>
+    </Rectangle>
+    <Path Data="M18,9 H31 L39,17 V34 Q39,39 34,39 H18 Q13,39 13,34 V14 Q13,9 18,9 Z">
+     <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0.25,1"><GradientStop Color="#FF6354"/><GradientStop Offset="1" Color="#DB1D46"/></LinearGradientBrush></Path.Fill>
     </Path>
-    <Path Data="M27,8 V17 H36 Z" Fill="#4A91FF"/>
-    <Border Background="#E64C54" CornerRadius="3" Margin="7,21,5,5"><TextBlock Text="PDF" Foreground="White" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center"/></Border>
+    <Path Data="M31,9 V15 Q31,17 33,17 H39 Z" Fill="#FFCDC6"/>
+    <Border Margin="13,25,1,1"><TextBlock Text="PDF" Foreground="White" FontFamily="Segoe UI" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <Path Data="M6,16 H18 V11.8 Q18,10.5 19.1,11.3 L28.6,18.2 Q29.7,19 28.6,19.8 L19.1,26.7 Q18,27.5 18,26.2 V22 H6 Q5,22 5,21 V17 Q5,16 6,16 Z" Fill="White"/>
    </Grid>
   </DataTemplate>
  </Window.Resources>

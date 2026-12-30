@@ -5,7 +5,6 @@ Add-Type -AssemblyName PresentationFramework
 $logo=$xml.Window.'Window.Resources'.DataTemplate.Grid
 $grid=[Windows.Markup.XamlReader]::Parse($logo.OuterXml)
 $grid.Background=[Windows.Media.Brushes]::Transparent
-$grid.Children[3].Child.FontFamily = 'Segoe UI'
 $size=[Windows.Size]::new(40,40)
 $grid.Measure($size)
 $grid.Arrange([Windows.Rect]::new($size))
@@ -17,7 +16,10 @@ $writer.Write([uint16]0)
 $writer.Write([uint16]1)
 $writer.Write([uint16]$sizes.Count)
 $offset=6+16*$sizes.Count
+$caption=$grid.Children | Where-Object {$_ -is [Windows.Controls.Border]}
 foreach($n in $sizes){
+    # At taskbar sizes the arrow needs the full silhouette.
+    $caption.Opacity=if($n -lt 24){0}else{1}
     $drawing=[Windows.Media.DrawingVisual]::new()
     $dc=$drawing.RenderOpen()
     $dc.PushTransform([Windows.Media.ScaleTransform]::new($n/40.0,$n/40.0))
