@@ -1,101 +1,66 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="PDF Switcher 1.2" Width="1100" Height="820" MinWidth="900" MinHeight="674" WindowStartupLocation="CenterScreen"
- Foreground="#192338" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True" AllowDrop="True">
-   <Window.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Offset="0" Color="#E4EEFF"/><GradientStop Offset=".48" Color="#F6F8FD"/><GradientStop Offset="1" Color="#ECEBFC"/></LinearGradientBrush></Window.Background>
- <Window.Resources>
-  <BooleanToVisibilityConverter x:Key="VisibleIf"/>
-  <DataTemplate x:Key="Document">
-   <Grid Width="40" Height="40" UseLayoutRounding="False" SnapsToDevicePixels="False">
-    <Rectangle Width="25" Height="31" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="1,1,0,0" RadiusX="5" RadiusY="5">
-     <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0.5,1"><GradientStop Color="#239EFF"/><GradientStop Offset="1" Color="#1946CC"/></LinearGradientBrush></Rectangle.Fill>
-    </Rectangle>
-    <Path Data="M18,9 H31 L39,17 V34 Q39,39 34,39 H18 Q13,39 13,34 V14 Q13,9 18,9 Z">
-     <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0.25,1"><GradientStop Color="#FF6354"/><GradientStop Offset="1" Color="#DB1D46"/></LinearGradientBrush></Path.Fill>
-    </Path>
-    <Path Data="M31,9 V15 Q31,17 33,17 H39 Z" Fill="#FFCDC6"/>
-    <Border Margin="13,25,1,1"><TextBlock Text="PDF" Foreground="White" FontFamily="Segoe UI" FontWeight="Bold" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-    <Path Data="M6,16 H18 V11.8 Q18,10.5 19.1,11.3 L28.6,18.2 Q29.7,19 28.6,19.8 L19.1,26.7 Q18,27.5 18,26.2 V22 H6 Q5,22 5,21 V17 Q5,16 6,16 Z" Fill="White"/>
-   </Grid>
-  </DataTemplate>
- </Window.Resources>
- <Grid x:Name="Layout" Margin="28,20,28,22">
-  <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="44"/><RowDefinition Height="0.7*" MinHeight="186" MaxHeight="240"/><RowDefinition Height="54"/><RowDefinition Height="*"/><RowDefinition Height="100"/><RowDefinition Height="62"/></Grid.RowDefinitions>
-  <DockPanel>
-   <ContentControl Content="PDF" ContentTemplate="{StaticResource Document}" Margin="0,0,12,0" VerticalAlignment="Center"/>
-   <StackPanel VerticalAlignment="Center"><TextBlock Text="PDF Switcher" FontSize="19" FontWeight="SemiBold"/><TextBlock Text="文档转换" Foreground="#7F8A9D" FontSize="12" Margin="0,3,0,0"/></StackPanel>
-   <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#E9EEF8" CornerRadius="12" Padding="12,5"><TextBlock Text="WINDOWS  /  1.2" FontSize="10" Foreground="#657795"/></Border>
-  </DockPanel>
-  <TextBlock x:Name="Intro" Grid.Row="1" Text="拖入 Word 文档，确认修订显示方式后开始转换。每份 PDF 保存在原文件旁。" Foreground="#506382" VerticalAlignment="Center" FontSize="14"/>
-  <Grid Grid.Row="2" Margin="0,8,0,0">
-   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
-   <Border Style="{StaticResource Card}" Padding="18,14" IsEnabled="{Binding CanEdit}">
-    <Grid><Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition/><RowDefinition Height="38"/></Grid.RowDefinitions>
-     <DockPanel><TextBlock Text="Word 文档" FontWeight="SemiBold" FontSize="15"/><TextBlock Text="{Binding Files.Count, StringFormat={}{0} 份}" Foreground="#8090A6" HorizontalAlignment="Right"/></DockPanel>
-     <Border Grid.Row="1" x:Name="DropSurface" Margin="0,4,0,8" CornerRadius="7" Background="#F8FAFE" BorderThickness="1" BorderBrush="#DCE5F2">
-      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;" FontSize="21" Foreground="#7198D1" HorizontalAlignment="Center"/><TextBlock Text="拖入文件或文件夹" Foreground="#506B91" Margin="0,7,0,0"/></StackPanel>
-     </Border>
-     <DockPanel Grid.Row="2"><Button x:Name="Add" Content="＋ 添加文件" Padding="12,7"/><Button x:Name="Remove" Content="移除选中" Margin="8,0" Padding="10,7" Foreground="#657B99" Background="Transparent" BorderThickness="0" IsEnabled="{Binding HasSelection}"/><TextBlock Text="DOC / DOCX / DOCM" FontSize="11" Foreground="#7186A5" VerticalAlignment="Center" HorizontalAlignment="Right"/></DockPanel>
-    </Grid>
-   </Border>
-   <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,14">
-    <Grid><Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition/><RowDefinition Height="38"/></Grid.RowDefinitions>
-     <TextBlock Text="PDF 输出" FontWeight="SemiBold" FontSize="15"/>
-     <Border Grid.Row="1" Margin="0,4,0,8" Background="#F8FAFE" CornerRadius="7" Padding="16,0">
-      <DockPanel VerticalAlignment="Center">
-       <ContentControl Content="PDF" ContentTemplate="{StaticResource Document}" Margin="0,0,12,0"/>
-       <StackPanel VerticalAlignment="Center"><TextBlock Text="{Binding PreviewName}" ToolTip="{Binding PreviewName}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/><TextBlock Text="{Binding PreviewFolder}" ToolTip="{Binding PreviewFolder}" TextTrimming="CharacterEllipsis" Margin="0,5,0,0" FontSize="12" Foreground="#637997"/></StackPanel>
-      </DockPanel>
-     </Border>
-     <StackPanel Grid.Row="2" Orientation="Horizontal"><Button x:Name="OpenPdf" Content="打开 PDF" IsEnabled="{Binding CanOpen}"/><Button x:Name="OpenFolder" Content="打开文件夹" Margin="8,0,0,0" IsEnabled="{Binding HasSelection}"/></StackPanel>
-    </Grid>
-   </Border>
-  </Grid>
-  <DockPanel Grid.Row="3" VerticalAlignment="Center">
-   <TextBlock Text="转换列表" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
-   <TextBlock Text="{Binding Summary}" Foreground="#637997" VerticalAlignment="Center" Margin="14,0" FontSize="12"/>
-   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsEnabled="{Binding CanEdit}">
-    <TextBlock Text="修订显示" Foreground="#536886" VerticalAlignment="Center" Margin="0,0,12,0"/>
-    <Border Background="#E4EBF8" CornerRadius="10" Padding="3">
-     <StackPanel Orientation="Horizontal">
-      <RadioButton Style="{StaticResource Mode}" Content="跟随 Word" IsChecked="True" ToolTip="跟随 Word 打开已保存文档时的显示状态"/>
-      <RadioButton x:Name="Clean" Style="{StaticResource Mode}" Content="清洁版" ToolTip="隐藏修订和批注"/>
-      <RadioButton x:Name="Markup" Style="{StaticResource Mode}" Content="全部标记" ToolTip="显示全部修订和批注"/>
-     </StackPanel>
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:Ui;assembly=PDF Switcher"
+ Title="PDF Switcher" Width="1000" Height="740" MinWidth="860" MinHeight="580" WindowStartupLocation="CenterScreen" Background="White" TextOptions.TextFormattingMode="Display"
+ Foreground="#1D1D1F" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True" AllowDrop="True">
+ <Window.Resources><BooleanToVisibilityConverter x:Key="VisibleIf"/></Window.Resources>
+ <Grid>
+  <Grid Margin="40,10,40,0">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="76"/></Grid.RowDefinitions>
+   <DockPanel Margin="0,4,0,20">
+    <Button x:Name="LookSwitch" DockPanel.Dock="Right" Style="{StaticResource Icon}" ToolTip="切换界面风格" AutomationProperties.Name="切换界面风格" IsEnabled="{Binding CanEdit}" VerticalAlignment="Center" Margin="10,0,0,0"><Grid Width="16" Height="16"><Path Data="M 8,2 A 6,6 0 1 1 8,14 A 6,6 0 1 1 8,2 Z" Stroke="#6E6E73" StrokeThickness="1.3"/><Path Data="M 8,2 A 6,6 0 0 1 8,14 Z" Fill="#6E6E73"/></Grid></Button>
+    <Border DockPanel.Dock="Right" Style="{StaticResource Tray}" IsEnabled="{Binding CanEdit}">
+     <Grid><Border x:Name="ModeThumb" Style="{StaticResource Thumb}"/>
+      <StackPanel Orientation="Horizontal">
+       <RadioButton x:Name="Follow" Style="{StaticResource Segment}" Content="跟随 Word" IsChecked="True" ToolTip="跟随 Word 打开已保存文档时的显示状态"/>
+       <RadioButton x:Name="Clean" Style="{StaticResource Segment}" Content="清洁版" ToolTip="输出最终文本，隐藏修订和批注"/>
+       <RadioButton x:Name="Markup" Style="{StaticResource Segment}" Content="全部标记" ToolTip="显示全部修订和批注"/>
+      </StackPanel></Grid>
     </Border>
-   </StackPanel>
-  </DockPanel>
-  <Border Grid.Row="4" Style="{StaticResource Card}" ClipToBounds="True">
-   <Grid>
-    <DataGrid x:Name="FilesGrid" ItemsSource="{Binding Files}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column" GridLinesVisibility="None" BorderThickness="0" Background="White" SelectionMode="Extended" IsReadOnly="True" Margin="5,5">
-     <DataGrid.Columns>
-      <DataGridTemplateColumn Header="文件" Width="2*"><DataGridTemplateColumn.CellTemplate><DataTemplate><StackPanel Margin="12,7" ToolTip="{Binding Source}"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding Folder}" TextTrimming="CharacterEllipsis" Foreground="#8390A3" FontSize="11" Margin="0,3,0,0"/></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
-      <DataGridTemplateColumn Header="输出文件名" Width="*"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding OutputName}" Margin="12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Output}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
-      <DataGridTemplateColumn Header="任务进度" Width="190"><DataGridTemplateColumn.CellTemplate><DataTemplate><Border Background="{Binding Badge}" CornerRadius="5" Padding="9,5" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0" ToolTip="{Binding Detail}"><StackPanel><TextBlock Text="{Binding Status}" Foreground="{Binding Ink}" TextTrimming="CharacterEllipsis"/><ProgressBar Height="6" Width="134" Margin="0,3,0,0" Maximum="6" Value="{Binding Stage, Mode=OneWay}" Visibility="{Binding InProgress}"><ProgressBar.Template><ControlTemplate TargetType="ProgressBar">
-                    <Grid><Border x:Name="PART_Track" CornerRadius="3" Background="#E4ECFC"/>
-                    <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="3"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#315BE6" Offset="0"/><GradientStop Color="#28B7D5" Offset="1"/></LinearGradientBrush></Border.Background></Border></Grid>
-                  </ControlTemplate></ProgressBar.Template></ProgressBar></StackPanel></Border></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
-     </DataGrid.Columns>
-    </DataGrid>
-    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,34,0,0" IsHitTestVisible="False"><StackPanel.Style><Style TargetType="StackPanel"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Files.Count}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></StackPanel.Style><TextBlock Text="待转换的文档会显示在这里" HorizontalAlignment="Center" Foreground="#8090A5"/><TextBlock Text="添加文件后，点击右下角「开始转换」" FontSize="11" Foreground="#93A1B6" Margin="0,8,0,0" HorizontalAlignment="Center"/></StackPanel>
-   </Grid>
-  </Border>
-  <Border Grid.Row="5" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="18,12">
-   <DockPanel>
-    <ComboBox DockPanel.Dock="Right" x:Name="Conflict" Width="164" Height="36" SelectedIndex="0" IsEnabled="{Binding CanEdit}"><ComboBoxItem Content="跳过已有 PDF"/><ComboBoxItem Content="覆盖已有 PDF"/><ComboBoxItem Content="自动编号"/></ComboBox>
-    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8B7;" Foreground="#6282AB" FontSize="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
-    <StackPanel VerticalAlignment="Center"><TextBlock Text="同名 PDF 处理方式" FontWeight="SemiBold" FontSize="14"/>
-     <TextBlock Foreground="#637997" FontSize="12" Margin="0,6,0,0">
-      <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Text" Value="保留已有 PDF，只转换尚未生成 PDF 的文档。"/><Style.Triggers>
-       <DataTrigger Binding="{Binding SelectedIndex,ElementName=Conflict}" Value="1"><Setter Property="Text" Value="导出成功后替换同名 PDF，已有版本将被覆盖。"/><Setter Property="Foreground" Value="#B54B32"/></DataTrigger>
-       <DataTrigger Binding="{Binding SelectedIndex,ElementName=Conflict}" Value="2"><Setter Property="Text" Value="保留已有 PDF，遇到同名文件时依次添加 (2)、(3) 等编号。"/></DataTrigger>
-      </Style.Triggers></Style></TextBlock.Style>
-     </TextBlock>
-    </StackPanel>
+    <TextBlock Text="转换为 PDF" FontSize="27" FontWeight="SemiBold" VerticalAlignment="Center" TextOptions.TextFormattingMode="Ideal" ToolTip="PDF Switcher 1.6.0"/>
    </DockPanel>
-  </Border>
-  <Grid Grid.Row="6" Margin="0,16,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-   <StackPanel VerticalAlignment="Center" Margin="0,0,12,0"><TextBlock Text="{Binding Message}" Foreground="#667B97" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding Message}"/><ProgressBar Maximum="100" Value="{Binding Progress, Mode=OneWay}" Height="3" Margin="0,8,0,0" Foreground="#2563EB" Background="#E2E8F0" BorderThickness="0"/></StackPanel>
-   <StackPanel Grid.Column="1" Orientation="Horizontal"><Button x:Name="Clear" Content="清空" Background="Transparent" BorderThickness="0" IsEnabled="{Binding CanEdit}"/><Button x:Name="Retry" Visibility="{Binding CanRetry,Converter={StaticResource VisibleIf}}" Content="重试失败" Margin="8,0,0,0" IsEnabled="{Binding CanRetry}"/><Button x:Name="Stop" Visibility="{Binding Busy,Converter={StaticResource VisibleIf}}" Content="取消剩余" Margin="8,0,0,0" IsEnabled="{Binding Busy}"/><Button x:Name="Start" Width="140" Content="开始转换  →" Style="{StaticResource Primary}" Margin="10,0,0,0" IsEnabled="{Binding CanStart}"/></StackPanel>
+   <Border x:Name="DropSurface" Grid.Row="1" Height="330" CornerRadius="16" Background="{StaticResource Side}" BorderThickness="2" BorderBrush="Transparent" Padding="16,10,12,12" IsEnabled="{Binding CanEdit}">
+    <Grid><Grid.RowDefinitions><RowDefinition Height="28"/><RowDefinition/></Grid.RowDefinitions>
+     <DockPanel><Button x:Name="Add" DockPanel.Dock="Right" Style="{StaticResource Icon}" Foreground="{StaticResource Accent}" Width="28" Height="28" Padding="0" ToolTip="添加文件" AutomationProperties.Name="添加文件"><Path Data="M 6,0 V 12 M 0,6 H 12" Stroke="{StaticResource Accent}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Button>
+      <TextBlock VerticalAlignment="Center"><Run Text="Word 文档" FontWeight="SemiBold"/><Run Text="{Binding CountText, Mode=OneWay}" Foreground="#6E6E73"/></TextBlock></DockPanel>
+     <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False"><Path Data="M 14,1 V 18 M 7,11 L 14,18 L 21,11 M 1,19 V 25 H 27 V 19" Stroke="#A1A1A6" StrokeThickness="1.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center"/><TextBlock Text="{Binding DropText}" Foreground="#6E6E73" Margin="0,10,0,0" HorizontalAlignment="Center" ToolTip="支持 DOC、DOCX、DOCM"/></StackPanel>
+    </Grid>
+   </Border>
+   <DockPanel x:Name="ListHead" Grid.Row="2" Margin="0,18,0,4">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button x:Name="Remove" Content="移除选中" Style="{StaticResource Link}" IsEnabled="{Binding CanRemove}"/><Button x:Name="OpenFolder" Content="打开文件夹" Style="{StaticResource Link}" IsEnabled="{Binding HasSelection}"/></StackPanel>
+    <TextBlock Text="文档" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/><TextBlock Text="{Binding Summary}" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="12,1,0,0"/>
+   </DockPanel>
+   <DataGrid x:Name="FilesGrid" Grid.Row="3" ItemsSource="{Binding Files}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False" CanUserReorderColumns="False" CanUserResizeRows="False" SelectionMode="Extended" IsReadOnly="True">
+    <DataGrid.Columns>
+     <DataGridTemplateColumn Width="34"><DataGridTemplateColumn.CellTemplate><DataTemplate><Path Data="M 3,1 H 9 L 13,5 V 15 H 3 Z M 9,1 V 5 H 13" Stroke="#8E8E93" StrokeThickness="1.2" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+     <DataGridTemplateColumn Width="1.7*"><DataGridTemplateColumn.CellTemplate><DataTemplate><StackPanel Margin="8,8" Background="Transparent" ToolTip="{Binding Source}"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding Folder}" TextTrimming="CharacterEllipsis" Foreground="#8E8E93" FontSize="12" Margin="0,2,0,0"/></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+     <DataGridTemplateColumn Width="*"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding OutputName}" Foreground="#6E6E73" Margin="12,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Output}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+     <DataGridTemplateColumn Width="180"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+      <Grid Margin="0,0,8,0" Background="Transparent" ToolTip="{Binding Detail}">
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding Idle}"><Path Data="M 1,5.5 L 4.5,9 L 11,1.5" Stroke="{Binding Ink}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,8,0" Visibility="{Binding Finished}"/><TextBlock Text="{Binding Status}" Foreground="{Binding Ink}"/></StackPanel>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding InProgress}"><ui:Ring Width="17" Height="17" Value="{Binding Part, Mode=OneWay}" Margin="0,0,8,0"/><TextBlock Text="{Binding Status}" VerticalAlignment="Center"/></StackPanel>
+      </Grid></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+    </DataGrid.Columns>
+   </DataGrid>
+   <Grid Grid.Row="4" Margin="-40,0">
+    <Border Height="1" VerticalAlignment="Top" Background="{StaticResource Line}"/>
+    <ProgressBar Height="2" VerticalAlignment="Top" Maximum="100" Value="{Binding Progress, Mode=OneWay}" Visibility="{Binding Busy,Converter={StaticResource VisibleIf}}" BorderThickness="0" Background="Transparent" Foreground="{StaticResource Accent}"/>
+    <DockPanel Margin="40,0">
+     <TextBlock Text="同名文件" VerticalAlignment="Center" Margin="0,0,10,0"/>
+     <ComboBox x:Name="Conflict" Width="112" Height="30" SelectedIndex="0" IsEnabled="{Binding CanEdit}" VerticalAlignment="Center" AutomationProperties.Name="同名文件处理方式">
+      <ComboBox.Style><Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}"><Setter Property="Background" Value="{StaticResource Fill}"/><Setter Property="ToolTip" Value="保留已有 PDF，只转换尚未生成 PDF 的文档。"/><Style.Triggers>
+       <Trigger Property="SelectedIndex" Value="1"><Setter Property="ToolTip" Value="导出成功后替换同名 PDF，已有版本将被覆盖。"/><Setter Property="Foreground" Value="#D70015"/></Trigger>
+       <Trigger Property="SelectedIndex" Value="2"><Setter Property="ToolTip" Value="保留已有 PDF，遇到同名文件时依次添加 (2)、(3) 等编号。"/></Trigger></Style.Triggers></Style></ComboBox.Style>
+      <ComboBoxItem Content="跳过"/><ComboBoxItem Content="覆盖"/><ComboBoxItem Content="自动编号"/></ComboBox>
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="Clear" Content="清空" Style="{StaticResource Link}" IsEnabled="{Binding CanEdit}" Visibility="{Binding HasFiles,Converter={StaticResource VisibleIf}}"/>
+      <Button x:Name="Retry" Content="重试失败" Height="34" Padding="16,0" Margin="8,0,0,0" Visibility="{Binding CanRetry,Converter={StaticResource VisibleIf}}"/>
+      <Button x:Name="OpenPdf" Content="打开 PDF" Height="34" Padding="16,0" Margin="8,0,0,0" IsEnabled="{Binding CanOpen}"/>
+      <Button x:Name="Stop" Content="取消剩余" Style="{StaticResource Primary}" MinWidth="112" Height="34" Padding="16,0" Margin="10,0,0,0" Visibility="{Binding Busy,Converter={StaticResource VisibleIf}}"/>
+      <Button x:Name="Start" Content="开始转换" Style="{StaticResource Primary}" MinWidth="112" Height="34" Padding="16,0" Margin="10,0,0,0" IsEnabled="{Binding CanStart}" Visibility="{Binding CanEdit,Converter={StaticResource VisibleIf}}"/>
+     </StackPanel>
+     <TextBlock Text="{Binding Message}" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="18,0,12,0" TextWrapping="Wrap" MaxHeight="36" TextTrimming="CharacterEllipsis" ToolTip="{Binding Message}"/>
+    </DockPanel>
+   </Grid>
   </Grid>
+  <Border x:Name="Veil" Background="#2E000000" Visibility="Collapsed"/>
  </Grid>
 </Window>

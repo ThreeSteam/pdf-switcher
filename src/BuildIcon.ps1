@@ -1,9 +1,9 @@
-# Render the application's Document template into the Windows shell icon.
+# Render the application logo into the Windows shell icon.
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName PresentationFramework
-[xml]$xml=[IO.File]::ReadAllText("$PSScriptRoot\MainWindow.xaml")
-$logo=$xml.Window.'Window.Resources'.DataTemplate.Grid
-$grid=[Windows.Markup.XamlReader]::Parse($logo.OuterXml)
+
+
+$grid=[Windows.Markup.XamlReader]::Parse([IO.File]::ReadAllText("$PSScriptRoot\Logo.xaml"))
 $grid.Background=[Windows.Media.Brushes]::Transparent
 $size=[Windows.Size]::new(40,40)
 $grid.Measure($size)
